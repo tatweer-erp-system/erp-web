@@ -224,6 +224,7 @@ export const en: Record<string, string> = {
   "login.selectBranch": "Select Branch",
   "login.selectBranchHint": "Choose the branch you want to access",
   "login.back": "Back",
+  "login.mainBranch": "Main",
   "login.noBranches":
     "No branches assigned to your account. Please contact your administrator.",
   "login.footerNote": "Tatweer ERP Enterprise Suite",
@@ -438,7 +439,8 @@ export const en: Record<string, string> = {
   "products.clearFilters": "Clear Filters",
   "products.filter": "Filter",
   "products.unsavedChanges": "Unsaved Changes",
-  "products.unsavedChangesMsg": "You have unsaved changes. Are you sure you want to close?",
+  "products.unsavedChangesMsg":
+    "You have unsaved changes. Are you sure you want to close?",
   "products.save": "Save",
   "products.saveChanges": "Save Changes",
   "products.cancel": "Cancel",

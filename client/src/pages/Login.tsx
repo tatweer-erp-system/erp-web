@@ -5,6 +5,7 @@ import { type Branch } from "@/types/auth";
 import { getName } from "@/shared/utils/getName.util";
 import { useTranslation } from "@/hooks/ui/useTranslation";
 import { AxiosError } from "axios";
+import { toast } from "sonner";
 import {
   getStorageItem,
   setStorageItem,
@@ -1788,7 +1789,7 @@ export default function Login() {
         } else if (message) {
           setError(message);
         } else {
-          setError(t("login.networkError", lang));
+          toast.error(t("login.networkError", lang));
         }
       } else if (err && typeof err === "object" && "message" in err) {
         const apiErr = err as { message: string; status?: number };
@@ -1800,7 +1801,7 @@ export default function Login() {
           setError(apiErr.message);
         }
       } else {
-        setError(t("login.networkError", lang));
+        toast.error(t("login.networkError", lang));
       }
       setIsLoading(false);
       return;
@@ -1810,13 +1811,13 @@ export default function Login() {
   }
 
   async function handleBranchSelect(branch: Branch) {
+    setError(null);
     setIsLoading(true);
     try {
       await selectBranch(branch);
       setSuccess(true);
     } catch {
-      setError(t("login.networkError", lang));
-      setStep("form");
+      toast.error(t("login.networkError", lang));
     } finally {
       setIsLoading(false);
     }
@@ -1959,8 +1960,10 @@ export default function Login() {
                       key={branch.id}
                       type="button"
                       onClick={() => handleBranchSelect(branch)}
+                      disabled={isLoading}
                       className="w-full flex items-center gap-3 p-3.5 rounded-xl border border-slate-200
-                        hover:border-[#006C35] hover:bg-green-50 transition-all duration-150 text-left group"
+                        hover:border-[#006C35] hover:bg-green-50 transition-all duration-150 text-left group
+                        disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <div
                         className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#006C35] to-[#00933f]
@@ -1970,11 +1973,18 @@ export default function Login() {
                         {branch.code}
                       </div>
                       <div className="flex-1 min-w-0 text-right">
-                        <div className="font-semibold text-sm text-slate-800">
-                          {getName(branch)}
+                        <div className="flex items-center gap-2 justify-end">
+                          <div className="font-semibold text-sm text-slate-800">
+                            {getName(branch)}
+                          </div>
+                          {branch.isMain && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-green-100 text-green-700 leading-none">
+                              {t("login.mainBranch", lang)}
+                            </span>
+                          )}
                         </div>
-                        <div className="text-xs text-slate-400">
-                          {branch.code}
+                        <div className="text-xs text-slate-400 truncate">
+                          {branch.address ?? branch.code}
                         </div>
                       </div>
                       <svg
@@ -2016,9 +2026,6 @@ export default function Login() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                  {/* Error message */}
-                  {error && <ErrorMsg>{error}</ErrorMsg>}
-
                   {/* Email */}
                   <div>
                     <label
@@ -2150,6 +2157,9 @@ export default function Login() {
                       </button>
                     </div>
                   </div>
+
+                  {/* Error message — under password */}
+                  {error && <ErrorMsg>{error}</ErrorMsg>}
 
                   {/* Remember me */}
                   <div className="flex items-center gap-2">

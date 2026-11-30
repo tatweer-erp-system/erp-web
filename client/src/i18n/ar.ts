@@ -228,6 +228,7 @@ export const ar: Record<string, string> = {
   "login.selectBranch": "اختر الفرع",
   "login.selectBranchHint": "حدد الفرع الذي تريد الدخول إليه",
   "login.back": "رجوع",
+  "login.mainBranch": "رئيسي",
   "login.noBranches": "لا توجد فروع مخصصة لحسابك. يرجى التواصل مع المسؤول.",
   "login.footerNote": "تطوير ERP — نظام آمن للمؤسسات",
   "login.vision2030": "المملكة العربية السعودية  ·  رؤية ٢٠٣٠",
@@ -439,7 +440,8 @@ export const ar: Record<string, string> = {
   "products.clearFilters": "مسح الفلاتر",
   "products.filter": "تصفية",
   "products.unsavedChanges": "تغييرات غير محفوظة",
-  "products.unsavedChangesMsg": "لديك تغييرات غير محفوظة. هل أنت متأكد أنك تريد الإغلاق؟",
+  "products.unsavedChangesMsg":
+    "لديك تغييرات غير محفوظة. هل أنت متأكد أنك تريد الإغلاق؟",
   "products.save": "حفظ",
   "products.saveChanges": "حفظ التغييرات",
   "products.cancel": "إلغاء",
@@ -2722,7 +2724,8 @@ export const ar: Record<string, string> = {
   "inventory.transfers.sourceRequired": "مستودع المصدر مطلوب",
   "inventory.transfers.destinationRequired": "مستودع الوجهة مطلوب",
   "inventory.transfers.quantityRequired": "الكمية مطلوبة",
-  "inventory.transfers.sameWarehouseError": "المصدر والوجهة يجب أن يكونا مختلفين",
+  "inventory.transfers.sameWarehouseError":
+    "المصدر والوجهة يجب أن يكونا مختلفين",
   "inventory.transfers.notesPlaceholder": "ملاحظات اختيارية...",
 
   // ── Stock Movement Type Labels ──────────────────────────────────────────────
@@ -3271,7 +3274,7 @@ export const ar: Record<string, string> = {
 
   // Common UI strings
   "Just now": "الآن",
-  "Yesterday": "أمس",
+  Yesterday: "أمس",
   "Clear all": "مسح الكل",
   "Mark all as read": "تحديد الكل كمقروء",
   "No notifications": "لا توجد إشعارات",
@@ -3287,14 +3290,14 @@ export const ar: Record<string, string> = {
   "Select date": "اختر التاريخ",
   "From date": "من تاريخ",
   "To date": "إلى تاريخ",
-  "Any": "الكل",
+  Any: "الكل",
   "Save current filters as preset...": "حفظ الفلاتر الحالية كقالب...",
   "Description (optional)": "الوصف (اختياري)",
-  "Tags": "الوسوم",
+  Tags: "الوسوم",
   "Customize Theme": "تخصيص المظهر",
   "Reset to default theme": "إعادة تعيين المظهر الافتراضي",
-  "Filters": "فلاتر",
-  "Reload": "إعادة تحميل",
+  Filters: "فلاتر",
+  Reload: "إعادة تحميل",
   "First name": "الاسم الأول",
   "Last name": "الاسم الأخير",
   "Manual only": "يدوي فقط",
@@ -3314,5 +3317,4 @@ export const ar: Record<string, string> = {
   "analytics.kpi.winRate": "معدل الفوز",
   "analytics.kpi.pipelineValue": "قيمة خط الأعمال",
   "analytics.kpi.avgDealSize": "متوسط حجم الصفقة",
-
 };
