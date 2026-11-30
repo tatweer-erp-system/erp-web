@@ -150,8 +150,7 @@ export default function StockMovement() {
   });
 
   const paginatedData = movementsRaw as
-    | PaginatedResponse<StockMovementRow>
-    | undefined;
+    PaginatedResponse<StockMovementRow> | undefined;
 
   const movements: StockMovementRow[] = useMemo(() => {
     return paginatedData?.data ?? [];
@@ -351,7 +350,11 @@ export default function StockMovement() {
           <div>
             {rec.referenceType && (
               <Tag style={{ borderRadius: 4 }}>
-                {t(REFERENCE_TYPE_LABEL_KEY[rec.referenceType] ?? rec.referenceType, lang)}
+                {t(
+                  REFERENCE_TYPE_LABEL_KEY[rec.referenceType] ??
+                    rec.referenceType,
+                  lang
+                )}
               </Tag>
             )}
             {rec.referenceId && (
@@ -450,11 +453,13 @@ export default function StockMovement() {
                     <Statistic
                       value={s.value}
                       precision={0}
-                      styles={{ content: {
-                        fontSize: 24,
-                        lineHeight: 1,
-                        color: s.color ?? "inherit",
-                      } }}
+                      styles={{
+                        content: {
+                          fontSize: 24,
+                          lineHeight: 1,
+                          color: s.color ?? "inherit",
+                        },
+                      }}
                     />
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       {s.suffix}

@@ -120,9 +120,10 @@ export const journalEntriesService = {
 
   update: (id: string, dto: UpdateJournalEntryDto) =>
     apiClient
-      .patch<
-        ApiResponse<JournalEntry>
-      >(`/accounting/journal-entries/${id}`, dto)
+      .patch<ApiResponse<JournalEntry>>(
+        `/accounting/journal-entries/${id}`,
+        dto
+      )
       .then(r => r.data.data),
 
   post: (id: string) =>
@@ -132,9 +133,9 @@ export const journalEntriesService = {
 
   reverse: (id: string) =>
     apiClient
-      .post<
-        ApiResponse<JournalEntry>
-      >(`/accounting/journal-entries/${id}/reverse`)
+      .post<ApiResponse<JournalEntry>>(
+        `/accounting/journal-entries/${id}/reverse`
+      )
       .then(r => r.data.data),
 
   remove: (id: string) =>
@@ -236,16 +237,18 @@ export const reportsService = {
 
   generalLedger: (accountId: string, from: string, to: string) =>
     apiClient
-      .get<
-        ApiResponse<GeneralLedgerRow[]>
-      >("/accounting/reports/general-ledger", { params: { accountId, from, to } })
+      .get<ApiResponse<GeneralLedgerRow[]>>(
+        "/accounting/reports/general-ledger",
+        { params: { accountId, from, to } }
+      )
       .then(r => r.data.data),
 
   incomeStatement: (from: string, to: string, costCenterId?: string) =>
     apiClient
-      .get<
-        ApiResponse<IncomeStatementResult>
-      >("/accounting/reports/income-statement", { params: { from, to, ...(costCenterId ? { costCenterId } : {}) } })
+      .get<ApiResponse<IncomeStatementResult>>(
+        "/accounting/reports/income-statement",
+        { params: { from, to, ...(costCenterId ? { costCenterId } : {}) } }
+      )
       .then(r => r.data.data),
 
   exportIncomeStatement: (
@@ -268,9 +271,10 @@ export const reportsService = {
 
   balanceSheet: (asOfDate: string) =>
     apiClient
-      .get<
-        ApiResponse<BalanceSheetResult>
-      >("/accounting/reports/balance-sheet", { params: { asOfDate } })
+      .get<ApiResponse<BalanceSheetResult>>(
+        "/accounting/reports/balance-sheet",
+        { params: { asOfDate } }
+      )
       .then(r => r.data.data),
 
   exportBalanceSheet: (asOfDate: string, format: "pdf" | "xlsx") =>
@@ -283,9 +287,10 @@ export const reportsService = {
 
   accountStatement: (accountId: string, from: string, to: string) =>
     apiClient
-      .get<
-        ApiResponse<AccountStatementResult>
-      >("/accounting/reports/account-statement", { params: { accountId, from, to } })
+      .get<ApiResponse<AccountStatementResult>>(
+        "/accounting/reports/account-statement",
+        { params: { accountId, from, to } }
+      )
       .then(r => r.data.data),
 };
 

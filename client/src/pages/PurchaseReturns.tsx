@@ -97,7 +97,9 @@ export default function PurchaseReturns() {
   const [pageSize, setPageSize] = useState(20);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  );
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [dateRange, setDateRange] = useState<
     [Dayjs | null, Dayjs | null] | null
@@ -522,11 +524,13 @@ export default function PurchaseReturns() {
                     <Statistic
                       value={s.value}
                       precision={"isCurrency" in s && s.isCurrency ? 2 : 0}
-                      styles={{ content: {
-                        fontSize: 24,
-                        lineHeight: 1,
-                        color: s.color ?? "inherit",
-                      } }}
+                      styles={{
+                        content: {
+                          fontSize: 24,
+                          lineHeight: 1,
+                          color: s.color ?? "inherit",
+                        },
+                      }}
                     />
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       {s.suffix}

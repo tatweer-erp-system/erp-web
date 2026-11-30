@@ -360,11 +360,13 @@ export default function CashFlow() {
                       <Statistic
                         value={Number(s.value)}
                         precision={2}
-                        styles={{ content: {
-                          fontSize: 22,
-                          lineHeight: 1,
-                          color: s.color,
-                        } }}
+                        styles={{
+                          content: {
+                            fontSize: 22,
+                            lineHeight: 1,
+                            color: s.color,
+                          },
+                        }}
                       />
                     </div>
                     <div

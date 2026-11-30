@@ -4,12 +4,7 @@ import type { ButtonProps as AntButtonProps } from "antd";
 import { cn } from "@/lib/utils";
 
 type ButtonVariant =
-  | "default"
-  | "destructive"
-  | "outline"
-  | "secondary"
-  | "ghost"
-  | "link";
+  "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
 
 type ButtonSize = "default" | "sm" | "lg" | "icon" | "icon-sm" | "icon-lg";
 

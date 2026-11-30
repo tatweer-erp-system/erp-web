@@ -81,7 +81,9 @@ export default function BankAccounts() {
   // ── Search with 400ms debounce ──────────────────────────────────────────
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  );
 
   useEffect(() => {
     debounceRef.current = setTimeout(() => {
@@ -131,7 +133,10 @@ export default function BankAccounts() {
   });
 
   const allAccounts: TreasuryAccount[] = useMemo(
-    () => (accountsRaw?.data ?? []).filter(a => a.type === TreasuryAccountType.BANK),
+    () =>
+      (accountsRaw?.data ?? []).filter(
+        a => a.type === TreasuryAccountType.BANK
+      ),
     [accountsRaw]
   );
 

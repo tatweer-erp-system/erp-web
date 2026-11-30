@@ -232,8 +232,7 @@ export default function Deliveries() {
 
   const summary: DeliverySummary = useMemo(() => {
     const d = (summaryRaw as unknown as Record<string, unknown>)?.data as
-      | DeliverySummary
-      | undefined;
+      DeliverySummary | undefined;
     return {
       totalRecords: d?.totalRecords ?? 0,
       totalDraft: d?.totalDraft ?? 0,
@@ -253,8 +252,7 @@ export default function Deliveries() {
 
   const detailDelivery: Delivery | null = useMemo(() => {
     const d = (detailRaw as unknown as Record<string, unknown>)?.data as
-      | Delivery
-      | undefined;
+      Delivery | undefined;
     return d ?? viewDelivery;
   }, [detailRaw, viewDelivery]);
 

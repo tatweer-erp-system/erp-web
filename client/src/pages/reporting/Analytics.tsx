@@ -184,7 +184,9 @@ function KPICard({
           <Statistic
             value={value}
             suffix={suffix}
-            styles={{ content: { fontSize: 20, lineHeight: 1, color: valueColor } }}
+            styles={{
+              content: { fontSize: 20, lineHeight: 1, color: valueColor },
+            }}
           />
         )}
       </div>
@@ -476,7 +478,10 @@ function HRTab({ branchId }: { branchId: string | null }) {
               label
             >
               {pieData.map((entry, i) => (
-                <Cell key={entry.name} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                <Cell
+                  key={entry.name}
+                  fill={PIE_COLORS[i % PIE_COLORS.length]}
+                />
               ))}
             </Pie>
             <Tooltip />

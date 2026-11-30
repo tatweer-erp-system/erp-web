@@ -416,11 +416,13 @@ export default function IncomeStatement() {
                       <Statistic
                         value={Number(s.value)}
                         precision={2}
-                        styles={{ content: {
-                          fontSize: 22,
-                          lineHeight: 1,
-                          color: s.color,
-                        } }}
+                        styles={{
+                          content: {
+                            fontSize: 22,
+                            lineHeight: 1,
+                            color: s.color,
+                          },
+                        }}
                       />
                       {s.suffix && (
                         <Text

@@ -145,7 +145,9 @@ export default function StockTransfers() {
 
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.STOCK_TRANSFERS] });
-    queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.STOCK_TRANSFERS_SUMMARY] });
+    queryClient.invalidateQueries({
+      queryKey: [QUERY_KEYS.STOCK_TRANSFERS_SUMMARY],
+    });
   };
 
   const createMutation = useMutation({
@@ -355,11 +357,13 @@ export default function StockTransfers() {
                     <Statistic
                       value={s.value}
                       precision={0}
-                      styles={{ content: {
-                        fontSize: 24,
-                        lineHeight: 1,
-                        color: s.color ?? "inherit",
-                      } }}
+                      styles={{
+                        content: {
+                          fontSize: 24,
+                          lineHeight: 1,
+                          color: s.color ?? "inherit",
+                        },
+                      }}
                     />
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       {s.suffix}
@@ -457,7 +461,14 @@ export default function StockTransfers() {
         width={isMobile ? "100%" : 520}
         height={isMobile ? "90%" : undefined}
         title={
-          <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#fff" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              color: "#fff",
+            }}
+          >
             <SwapOutlined />
             <span style={{ fontWeight: 600 }}>
               {t("inventory.transfers.new", lang)}

@@ -125,7 +125,9 @@ function KPICard({
             <Statistic
               value={value}
               suffix={suffix}
-              styles={{ content: { fontSize: 22, lineHeight: 1, color: valueColor } }}
+              styles={{
+                content: { fontSize: 22, lineHeight: 1, color: valueColor },
+              }}
             />
           )}
         </div>

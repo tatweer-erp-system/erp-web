@@ -115,7 +115,12 @@ export default function Warehouses() {
         page: pagination.page,
         limit: pagination.limit,
         search: debouncedSearch || undefined,
-        isActive: statusFilter === "all" ? undefined : statusFilter === "active" ? "true" : "false",
+        isActive:
+          statusFilter === "all"
+            ? undefined
+            : statusFilter === "active"
+              ? "true"
+              : "false",
       }),
     staleTime: 30_000,
   });
@@ -135,7 +140,9 @@ export default function Warehouses() {
 
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.WAREHOUSES] });
-    queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.WAREHOUSES_SUMMARY] });
+    queryClient.invalidateQueries({
+      queryKey: [QUERY_KEYS.WAREHOUSES_SUMMARY],
+    });
   };
 
   const createMutation = useMutation({
@@ -419,11 +426,13 @@ export default function Warehouses() {
                     <Statistic
                       value={s.value}
                       precision={0}
-                      styles={{ content: {
-                        fontSize: 24,
-                        lineHeight: 1,
-                        color: s.color ?? "inherit",
-                      } }}
+                      styles={{
+                        content: {
+                          fontSize: 24,
+                          lineHeight: 1,
+                          color: s.color ?? "inherit",
+                        },
+                      }}
                     />
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       {s.suffix}
@@ -495,7 +504,10 @@ export default function Warehouses() {
                 <Col xs={24} sm={8}>
                   <Select
                     value={statusFilter}
-                    onChange={v => { setStatusFilter(v); goToPage(1); }}
+                    onChange={v => {
+                      setStatusFilter(v);
+                      goToPage(1);
+                    }}
                     style={{ width: "100%" }}
                     options={[
                       {
@@ -557,7 +569,14 @@ export default function Warehouses() {
         width={isMobile ? "100%" : 560}
         height={isMobile ? "90%" : undefined}
         title={
-          <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#fff" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              color: "#fff",
+            }}
+          >
             {editingWarehouse ? <EditOutlined /> : <PlusOutlined />}
             <span style={{ fontWeight: 600 }}>
               {editingWarehouse

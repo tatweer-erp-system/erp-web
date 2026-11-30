@@ -48,15 +48,17 @@ export const treasuryAccountsService = {
 export const treasuryTransactionsService = {
   listByAccount: (accountId: string, params?: Partial<TableParams>) =>
     apiClient
-      .get<
-        PaginatedResponse<TreasuryTransaction>
-      >(`/treasury/accounts/${accountId}/transactions`, { params })
+      .get<PaginatedResponse<TreasuryTransaction>>(
+        `/treasury/accounts/${accountId}/transactions`,
+        { params }
+      )
       .then(r => r.data),
   statement: (accountId: string, params?: Partial<TableParams>) =>
     apiClient
-      .get<
-        PaginatedResponse<TreasuryTransaction>
-      >(`/treasury/accounts/${accountId}/statement`, { params })
+      .get<PaginatedResponse<TreasuryTransaction>>(
+        `/treasury/accounts/${accountId}/statement`,
+        { params }
+      )
       .then(r => r.data),
   get: (id: string) =>
     apiClient
@@ -82,27 +84,30 @@ export const treasuryTransactionsService = {
 export const transferReasonsService = {
   list: (params?: Partial<TableParams>) =>
     apiClient
-      .get<
-        PaginatedResponse<TransferReason>
-      >("/treasury/definitions/transfer-reasons", { params })
+      .get<PaginatedResponse<TransferReason>>(
+        "/treasury/definitions/transfer-reasons",
+        { params }
+      )
       .then(r => r.data),
   get: (id: string) =>
     apiClient
-      .get<
-        ApiResponse<TransferReason>
-      >(`/treasury/definitions/transfer-reasons/${id}`)
+      .get<ApiResponse<TransferReason>>(
+        `/treasury/definitions/transfer-reasons/${id}`
+      )
       .then(r => r.data.data),
   create: (dto: CreateTransferReasonDto) =>
     apiClient
-      .post<
-        ApiResponse<TransferReason>
-      >("/treasury/definitions/transfer-reasons", dto)
+      .post<ApiResponse<TransferReason>>(
+        "/treasury/definitions/transfer-reasons",
+        dto
+      )
       .then(r => r.data.data),
   update: (id: string, dto: UpdateTransferReasonDto) =>
     apiClient
-      .patch<
-        ApiResponse<TransferReason>
-      >(`/treasury/definitions/transfer-reasons/${id}`, dto)
+      .patch<ApiResponse<TransferReason>>(
+        `/treasury/definitions/transfer-reasons/${id}`,
+        dto
+      )
       .then(r => r.data.data),
   remove: (id: string) =>
     apiClient
@@ -115,9 +120,9 @@ export const transferReasonsService = {
 export const reconciliationService = {
   list: (params?: Partial<TableParams>) =>
     apiClient
-      .get<
-        PaginatedResponse<BankReconciliation>
-      >("/treasury/reconciliations", { params })
+      .get<PaginatedResponse<BankReconciliation>>("/treasury/reconciliations", {
+        params,
+      })
       .then(r => r.data),
   get: (id: string) =>
     apiClient
@@ -129,27 +134,29 @@ export const reconciliationService = {
       .then(r => r.data.data),
   getUnmatched: (id: string) =>
     apiClient
-      .get<
-        ApiResponse<TreasuryTransaction[]>
-      >(`/treasury/reconciliations/${id}/unmatched`)
+      .get<ApiResponse<TreasuryTransaction[]>>(
+        `/treasury/reconciliations/${id}/unmatched`
+      )
       .then(r => r.data.data),
   match: (id: string, transactionIds: string[]) =>
     apiClient
-      .post<
-        ApiResponse<{ matched: number }>
-      >(`/treasury/reconciliations/${id}/match`, { transactionIds })
+      .post<ApiResponse<{ matched: number }>>(
+        `/treasury/reconciliations/${id}/match`,
+        { transactionIds }
+      )
       .then(r => r.data.data),
   unmatch: (id: string, transactionIds: string[]) =>
     apiClient
-      .post<
-        ApiResponse<{ unmatched: number }>
-      >(`/treasury/reconciliations/${id}/unmatch`, { transactionIds })
+      .post<ApiResponse<{ unmatched: number }>>(
+        `/treasury/reconciliations/${id}/unmatch`,
+        { transactionIds }
+      )
       .then(r => r.data.data),
   complete: (id: string) =>
     apiClient
-      .post<
-        ApiResponse<BankReconciliation>
-      >(`/treasury/reconciliations/${id}/complete`)
+      .post<ApiResponse<BankReconciliation>>(
+        `/treasury/reconciliations/${id}/complete`
+      )
       .then(r => r.data.data),
 };
 
@@ -184,9 +191,10 @@ export const bankStatementsService = {
       .then(r => r.data.data),
   getLines: (id: string, params?: Partial<TableParams>) =>
     apiClient
-      .get<
-        PaginatedResponse<BankStatementLine>
-      >(`/bank-statements/${id}/lines`, { params })
+      .get<PaginatedResponse<BankStatementLine>>(
+        `/bank-statements/${id}/lines`,
+        { params }
+      )
       .then(r => r.data),
   addLine: (id: string, dto: Partial<BankStatementLine>) =>
     apiClient
@@ -201,14 +209,15 @@ export const bankStatementsService = {
     dto: { paymentId?: string; journalEntryId?: string }
   ) =>
     apiClient
-      .post<
-        ApiResponse<BankStatementLine>
-      >(`/bank-statements/lines/${lineId}/match`, dto)
+      .post<ApiResponse<BankStatementLine>>(
+        `/bank-statements/lines/${lineId}/match`,
+        dto
+      )
       .then(r => r.data.data),
   unmatchLine: (lineId: string) =>
     apiClient
-      .post<
-        ApiResponse<BankStatementLine>
-      >(`/bank-statements/lines/${lineId}/unmatch`)
+      .post<ApiResponse<BankStatementLine>>(
+        `/bank-statements/lines/${lineId}/unmatch`
+      )
       .then(r => r.data.data),
 };

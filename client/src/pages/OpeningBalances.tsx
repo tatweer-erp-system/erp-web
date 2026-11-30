@@ -381,9 +381,11 @@ function OpeningBalancesContent() {
                   />
                 )
               }
-              styles={{ content: {
-                color: isBalanced ? token.colorSuccess : token.colorError,
-              } }}
+              styles={{
+                content: {
+                  color: isBalanced ? token.colorSuccess : token.colorError,
+                },
+              }}
             />
           </Card>
         </Col>

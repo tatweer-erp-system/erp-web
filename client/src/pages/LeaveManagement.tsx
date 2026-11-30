@@ -529,11 +529,13 @@ export default function LeaveManagement() {
                     <Statistic
                       value={s.value}
                       precision={0}
-                      styles={{ content: {
-                        fontSize: 24,
-                        lineHeight: 1,
-                        color: s.color ?? "inherit",
-                      } }}
+                      styles={{
+                        content: {
+                          fontSize: 24,
+                          lineHeight: 1,
+                          color: s.color ?? "inherit",
+                        },
+                      }}
                     />
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       {s.suffix}

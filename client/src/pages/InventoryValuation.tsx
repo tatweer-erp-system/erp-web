@@ -375,11 +375,13 @@ export default function InventoryValuation() {
                       <Statistic
                         value={s.value}
                         precision={s.isCurrency ? 2 : 0}
-                        styles={{ content: {
-                          fontSize: 24,
-                          lineHeight: 1,
-                          color: s.color ?? "inherit",
-                        } }}
+                        styles={{
+                          content: {
+                            fontSize: 24,
+                            lineHeight: 1,
+                            color: s.color ?? "inherit",
+                          },
+                        }}
                       />
                     )}
                     {s.suffix && (

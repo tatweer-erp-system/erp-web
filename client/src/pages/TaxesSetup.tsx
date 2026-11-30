@@ -200,10 +200,7 @@ function TaxesTab({
     staleTime: 30_000,
   });
 
-  const allTaxes: Tax[] = useMemo(
-    () => taxesRaw?.data ?? [],
-    [taxesRaw]
-  );
+  const allTaxes: Tax[] = useMemo(() => taxesRaw?.data ?? [], [taxesRaw]);
 
   // Tax groups for the dropdown in the form
   const { data: taxGroupsRaw } = useQuery({
@@ -573,11 +570,13 @@ function TaxesTab({
                   </Text>
                   <Statistic
                     value={s.value}
-                    styles={{ content: {
-                      fontSize: 24,
-                      lineHeight: 1,
-                      color: s.color ?? "inherit",
-                    } }}
+                    styles={{
+                      content: {
+                        fontSize: 24,
+                        lineHeight: 1,
+                        color: s.color ?? "inherit",
+                      },
+                    }}
                   />
                   <Text type="secondary" style={{ fontSize: 12 }}>
                     {s.suffix}
@@ -1225,10 +1224,12 @@ function TaxGroupsTab({
                 </Text>
                 <Statistic
                   value={kpiTotal}
-                  styles={{ content: {
-                    fontSize: 24,
-                    lineHeight: 1,
-                  } }}
+                  styles={{
+                    content: {
+                      fontSize: 24,
+                      lineHeight: 1,
+                    },
+                  }}
                 />
                 <Text type="secondary" style={{ fontSize: 12 }}>
                   {t("accounting.tg.title", lang)}

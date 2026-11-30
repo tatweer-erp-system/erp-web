@@ -575,8 +575,7 @@ export function AppSettingsProvider({
   >(() => {
     return (
       (getStorageItem(STORAGE_KEYS.DEFINITIONS_LAYOUT) as
-        | "vertical"
-        | "horizontal") ?? "vertical"
+        "vertical" | "horizontal") ?? "vertical"
     );
   });
 
@@ -585,8 +584,7 @@ export function AppSettingsProvider({
   >(() => {
     return (
       (getStorageItem(STORAGE_KEYS.SETTINGS_LAYOUT) as
-        | "vertical"
-        | "horizontal") ?? "vertical"
+        "vertical" | "horizontal") ?? "vertical"
     );
   });
 
@@ -595,8 +593,7 @@ export function AppSettingsProvider({
   >(() => {
     return (
       (getStorageItem(STORAGE_KEYS.DEFINITIONS_CRUD_STYLE) as
-        | "drawer"
-        | "modal") ?? "drawer"
+        "drawer" | "modal") ?? "drawer"
     );
   });
 
@@ -605,9 +602,7 @@ export function AppSettingsProvider({
   >(() => {
     return (
       (getStorageItem(STORAGE_KEYS.POS_CARD_STYLE) as
-        | "card"
-        | "compact"
-        | "list") ?? "card"
+        "card" | "compact" | "list") ?? "card"
     );
   });
 

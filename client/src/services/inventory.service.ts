@@ -61,14 +61,16 @@ export const productsService = {
 
   summary: () =>
     apiClient
-      .get<ApiResponse<{
-        totalProducts: number;
-        totalActive: number;
-        totalInactive: number;
-        totalStorable: number;
-        totalConsumable: number;
-        totalService: number;
-      }>>("/products/summary")
+      .get<
+        ApiResponse<{
+          totalProducts: number;
+          totalActive: number;
+          totalInactive: number;
+          totalStorable: number;
+          totalConsumable: number;
+          totalService: number;
+        }>
+      >("/products/summary")
       .then(r => r.data),
 };
 
@@ -137,11 +139,13 @@ export const warehousesService = {
 
   summary: () =>
     apiClient
-      .get<ApiResponse<{
-        totalWarehouses: number;
-        totalActive: number;
-        totalInactive: number;
-      }>>("/warehouses/summary")
+      .get<
+        ApiResponse<{
+          totalWarehouses: number;
+          totalActive: number;
+          totalInactive: number;
+        }>
+      >("/warehouses/summary")
       .then(r => r.data),
 };
 
@@ -155,9 +159,10 @@ export const stockService = {
 
   getStockLevelsByProduct: (productId: string, params?: Partial<TableParams>) =>
     apiClient
-      .get<
-        PaginatedResponse<StockLevel>
-      >(`/inventory/stock-levels/${productId}`, { params })
+      .get<PaginatedResponse<StockLevel>>(
+        `/inventory/stock-levels/${productId}`,
+        { params }
+      )
       .then(r => r.data),
 
   getLowStockAlerts: () =>
@@ -227,11 +232,13 @@ export const transfersService = {
 
   summary: () =>
     apiClient
-      .get<ApiResponse<{
-        totalTransfers: number;
-        thisMonth: number;
-        totalUnits: number;
-      }>>("/inventory/transfers/summary")
+      .get<
+        ApiResponse<{
+          totalTransfers: number;
+          thisMonth: number;
+          totalUnits: number;
+        }>
+      >("/inventory/transfers/summary")
       .then(r => r.data),
 };
 
@@ -240,37 +247,40 @@ export const transfersService = {
 export const uomService = {
   list: (params?: Partial<TableParams>) =>
     apiClient
-      .get<
-        PaginatedResponse<UnitOfMeasure>
-      >("/inventory/definitions/units-of-measure", { params })
+      .get<PaginatedResponse<UnitOfMeasure>>(
+        "/inventory/definitions/units-of-measure",
+        { params }
+      )
       .then(r => r.data),
 
   get: (id: string) =>
     apiClient
-      .get<
-        ApiResponse<UnitOfMeasure>
-      >(`/inventory/definitions/units-of-measure/${id}`)
+      .get<ApiResponse<UnitOfMeasure>>(
+        `/inventory/definitions/units-of-measure/${id}`
+      )
       .then(r => r.data.data),
 
   create: (dto: CreateUomDto) =>
     apiClient
-      .post<
-        ApiResponse<UnitOfMeasure>
-      >("/inventory/definitions/units-of-measure", dto)
+      .post<ApiResponse<UnitOfMeasure>>(
+        "/inventory/definitions/units-of-measure",
+        dto
+      )
       .then(r => r.data.data),
 
   update: (id: string, dto: UpdateUomDto) =>
     apiClient
-      .put<
-        ApiResponse<UnitOfMeasure>
-      >(`/inventory/definitions/units-of-measure/${id}`, dto)
+      .put<ApiResponse<UnitOfMeasure>>(
+        `/inventory/definitions/units-of-measure/${id}`,
+        dto
+      )
       .then(r => r.data.data),
 
   remove: (id: string) =>
     apiClient
-      .delete<
-        ApiResponse<void>
-      >(`/inventory/definitions/units-of-measure/${id}`)
+      .delete<ApiResponse<void>>(
+        `/inventory/definitions/units-of-measure/${id}`
+      )
       .then(r => r.data),
 };
 
@@ -279,36 +289,39 @@ export const uomService = {
 export const adjustmentReasonsService = {
   list: (params?: Partial<TableParams>) =>
     apiClient
-      .get<
-        PaginatedResponse<AdjustmentReason>
-      >("/inventory/definitions/adjustment-reasons", { params })
+      .get<PaginatedResponse<AdjustmentReason>>(
+        "/inventory/definitions/adjustment-reasons",
+        { params }
+      )
       .then(r => r.data),
 
   get: (id: string) =>
     apiClient
-      .get<
-        ApiResponse<AdjustmentReason>
-      >(`/inventory/definitions/adjustment-reasons/${id}`)
+      .get<ApiResponse<AdjustmentReason>>(
+        `/inventory/definitions/adjustment-reasons/${id}`
+      )
       .then(r => r.data.data),
 
   create: (dto: CreateAdjustmentReasonDto) =>
     apiClient
-      .post<
-        ApiResponse<AdjustmentReason>
-      >("/inventory/definitions/adjustment-reasons", dto)
+      .post<ApiResponse<AdjustmentReason>>(
+        "/inventory/definitions/adjustment-reasons",
+        dto
+      )
       .then(r => r.data.data),
 
   update: (id: string, dto: UpdateAdjustmentReasonDto) =>
     apiClient
-      .put<
-        ApiResponse<AdjustmentReason>
-      >(`/inventory/definitions/adjustment-reasons/${id}`, dto)
+      .put<ApiResponse<AdjustmentReason>>(
+        `/inventory/definitions/adjustment-reasons/${id}`,
+        dto
+      )
       .then(r => r.data.data),
 
   remove: (id: string) =>
     apiClient
-      .delete<
-        ApiResponse<void>
-      >(`/inventory/definitions/adjustment-reasons/${id}`)
+      .delete<ApiResponse<void>>(
+        `/inventory/definitions/adjustment-reasons/${id}`
+      )
       .then(r => r.data),
 };

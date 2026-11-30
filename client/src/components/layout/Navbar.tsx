@@ -146,7 +146,11 @@ function NavbarInner({ sidebarOpen, setSidebarOpen, isRTL }: NavbarProps) {
       {/* Left */}
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <Tooltip
-          title={sidebarOpen ? t("Collapse sidebar", language) : t("Expand sidebar", language)}
+          title={
+            sidebarOpen
+              ? t("Collapse sidebar", language)
+              : t("Expand sidebar", language)
+          }
           placement={isRTL ? "right" : "left"}
         >
           <Button
@@ -225,7 +229,9 @@ function NavbarInner({ sidebarOpen, setSidebarOpen, isRTL }: NavbarProps) {
         )}
 
         {/* Theme toggle */}
-        <Tooltip title={isDark ? t("Light mode", language) : t("Dark mode", language)}>
+        <Tooltip
+          title={isDark ? t("Light mode", language) : t("Dark mode", language)}
+        >
           <Button
             type="text"
             icon={isDark ? <Sun size={16} /> : <Moon size={16} />}

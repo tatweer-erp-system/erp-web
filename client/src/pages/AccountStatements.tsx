@@ -384,14 +384,15 @@ export default function AccountStatements() {
                       </Text>
                       <Statistic
                         value={s.value}
-                        styles={{ content: {
-                          fontSize: 24,
-                          lineHeight: 1,
-                          color:
-                            ((s as Record<string, unknown>).valueColor as
-                              | string
-                              | undefined) ?? "inherit",
-                        } }}
+                        styles={{
+                          content: {
+                            fontSize: 24,
+                            lineHeight: 1,
+                            color:
+                              ((s as Record<string, unknown>).valueColor as
+                                string | undefined) ?? "inherit",
+                          },
+                        }}
                       />
                     </div>
                     <div

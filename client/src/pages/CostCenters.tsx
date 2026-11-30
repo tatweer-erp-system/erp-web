@@ -935,11 +935,13 @@ function CostCentersContent() {
                   </Text>
                 }
                 value={kpi.value}
-                styles={{ content: {
-                  fontSize: 24,
-                  fontWeight: 700,
-                  color: kpi.color,
-                } }}
+                styles={{
+                  content: {
+                    fontSize: 24,
+                    fontWeight: 700,
+                    color: kpi.color,
+                  },
+                }}
               />
             </Card>
           </Col>

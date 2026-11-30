@@ -760,11 +760,13 @@ export default function EmployeeDetails() {
           <Statistic
             value={value}
             precision={0}
-            styles={{ content: {
-              fontSize: 22,
-              lineHeight: 1,
-              color: color ?? "inherit",
-            } }}
+            styles={{
+              content: {
+                fontSize: 22,
+                lineHeight: 1,
+                color: color ?? "inherit",
+              },
+            }}
           />
         </div>
         {iconNode && (

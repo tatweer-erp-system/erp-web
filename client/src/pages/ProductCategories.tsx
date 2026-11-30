@@ -370,10 +370,12 @@ export default function ProductCategories() {
                     </Text>
                     <Statistic
                       value={s.value}
-                      styles={{ content: {
-                        fontSize: 24,
-                        lineHeight: 1,
-                      } }}
+                      styles={{
+                        content: {
+                          fontSize: 24,
+                          lineHeight: 1,
+                        },
+                      }}
                     />
                   </div>
                   <div
@@ -482,7 +484,11 @@ export default function ProductCategories() {
                   style={{ padding: "60px 0" }}
                 />
               ) : (
-                <Space orientation="vertical" size={20} style={{ width: "100%" }}>
+                <Space
+                  orientation="vertical"
+                  size={20}
+                  style={{ width: "100%" }}
+                >
                   {/* Header */}
                   <div
                     style={{
@@ -628,7 +634,14 @@ export default function ProductCategories() {
         width={isMobile ? "100%" : 520}
         height={isMobile ? "90%" : undefined}
         title={
-          <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#fff" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              color: "#fff",
+            }}
+          >
             {editingCategory ? <EditOutlined /> : <PlusOutlined />}
             <span style={{ fontWeight: 600 }}>
               {editingCategory

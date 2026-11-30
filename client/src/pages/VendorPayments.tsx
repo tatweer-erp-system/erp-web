@@ -55,7 +55,10 @@ import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { EmptyState } from "@/components/common/EmptyState";
 import { useTranslation } from "@/hooks/ui/useTranslation";
 import { useBranchStore } from "@/stores/branch.store";
-import { paymentsService, type PaymentSummary } from "@/services/invoices.service";
+import {
+  paymentsService,
+  type PaymentSummary,
+} from "@/services/invoices.service";
 import { useDebounce } from "@/hooks/useDebounce";
 import { treasuryAccountsService } from "@/services/treasury.service";
 import { getPartnersDropdown } from "@/api/endpoints/partners.api";
@@ -131,8 +134,7 @@ export default function VendorPayments() {
   });
 
   const summary = (summaryRaw as Record<string, unknown>)?.data as
-    | PaymentSummary
-    | undefined;
+    PaymentSummary | undefined;
 
   // ── Partners dropdown (vendors) ─────────────────────────────────────────
   const { data: partnersRaw } = useQuery({
@@ -413,11 +415,13 @@ export default function VendorPayments() {
                     <Statistic
                       value={s.value}
                       precision={s.isCurrency ? 2 : 0}
-                      styles={{ content: {
-                        fontSize: 24,
-                        lineHeight: 1,
-                        color: s.color ?? "inherit",
-                      } }}
+                      styles={{
+                        content: {
+                          fontSize: 24,
+                          lineHeight: 1,
+                          color: s.color ?? "inherit",
+                        },
+                      }}
                     />
                     {s.suffix && (
                       <Text type="secondary" style={{ fontSize: 12 }}>

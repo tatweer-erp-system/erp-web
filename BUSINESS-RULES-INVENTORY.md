@@ -417,10 +417,10 @@ Show a table with one row per warehouse:
 - Displayed and sold as a single line item on orders.
 - On the product detail page, show a **"Components"** tab listing:
   | Component Product | Required Qty | UoM | Available Stock |
-  |---|---|---|---|
-  | Burger Patty | 1 | pc | 120 |
-  | Bun | 1 | pc | 200 |
-  | Cheese Slice | 2 | pc | 340 |
+  | ----------------- | ------------ | --- | --------------- |
+  | Burger Patty      | 1            | pc  | 120             |
+  | Bun               | 1            | pc  | 200             |
+  | Cheese Slice      | 2            | pc  | 340             |
 - On delivery validation, each component is deducted individually from stock.
 - Stock availability for a combo = `min(available_of_component / required_qty_of_component)` for all components.
 - If any component has insufficient stock (and `allowNegativeStock = false`), block the delivery.

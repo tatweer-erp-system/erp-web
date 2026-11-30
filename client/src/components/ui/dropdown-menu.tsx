@@ -59,8 +59,7 @@ function childrenToMenuItems(
     } else if (slot === "dropdown-menu-checkbox-item") {
       const checked = p["data-checked"] as boolean;
       const onCheckedChange = p["data-on-change"] as
-        | ((v: boolean) => void)
-        | undefined;
+        ((v: boolean) => void) | undefined;
       items.push({
         key: `dc-${++itemKeyCounter}`,
         label: (

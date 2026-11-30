@@ -1142,7 +1142,11 @@ function ChartOfAccountsContent() {
                 size="small"
                 hoverable
                 styles={{
-                  body: { padding: "16px 18px", position: "relative", overflow: "hidden" },
+                  body: {
+                    padding: "16px 18px",
+                    position: "relative",
+                    overflow: "hidden",
+                  },
                 }}
                 style={{
                   cursor: "pointer",
@@ -1170,7 +1174,13 @@ function ChartOfAccountsContent() {
                     borderRadius: "12px 12px 0 0",
                   }}
                 />
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                  }}
+                >
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <Text
                       type="secondary"
@@ -1230,7 +1240,14 @@ function ChartOfAccountsContent() {
       </div>
 
       {/* ── Actions row ──────────────────────────────────────────────────── */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 12,
+        }}
+      >
         <Button
           type="primary"
           icon={<PlusOutlined />}
@@ -1250,10 +1267,7 @@ function ChartOfAccountsContent() {
             allowClear
             style={{ width: 200, borderRadius: 8 }}
           />
-          <Button
-            icon={<DownloadOutlined />}
-            style={{ borderRadius: 8 }}
-          >
+          <Button icon={<DownloadOutlined />} style={{ borderRadius: 8 }}>
             {t("accounting.coa.export", lang)}
           </Button>
         </Space>

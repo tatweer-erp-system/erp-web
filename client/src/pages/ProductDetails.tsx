@@ -114,7 +114,9 @@ function ProductFormDrawer({
     mutationFn: (dto: CreateProductDto) => productsService.create(dto),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.PRODUCTS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.PRODUCTS_SUMMARY] });
+      queryClient.invalidateQueries({
+        queryKey: [QUERY_KEYS.PRODUCTS_SUMMARY],
+      });
       message.success(t("products.createSuccess", lang));
       form.resetFields();
       onClose();
@@ -133,7 +135,9 @@ function ProductFormDrawer({
       productsService.update(editProduct!.id, dto as never),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.PRODUCTS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.PRODUCTS_SUMMARY] });
+      queryClient.invalidateQueries({
+        queryKey: [QUERY_KEYS.PRODUCTS_SUMMARY],
+      });
       message.success(t("products.updateSuccess", lang));
       form.resetFields();
       onClose();
@@ -218,7 +222,14 @@ function ProductFormDrawer({
       width={isMobile ? "100%" : 600}
       height={isMobile ? "90%" : undefined}
       title={
-        <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#fff" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            color: "#fff",
+          }}
+        >
           {isEdit ? <EditOutlined /> : <PlusOutlined />}
           <span style={{ fontWeight: 600 }}>
             {isEdit
@@ -244,7 +255,9 @@ function ProductFormDrawer({
             loading={isSaving}
             onClick={handleSave}
           >
-            {isEdit ? t("products.saveChanges", lang) : t("products.save", lang)}
+            {isEdit
+              ? t("products.saveChanges", lang)
+              : t("products.save", lang)}
           </Button>
         </div>
       }
@@ -462,7 +475,9 @@ export default function ProductDetails() {
   const [filterStatus, setFilterStatus] = useState<string | undefined>();
   const [filterCategory, setFilterCategory] = useState<string | undefined>();
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [dateRange, setDateRange] = useState<[Dayjs | null, Dayjs | null] | null>(null);
+  const [dateRange, setDateRange] = useState<
+    [Dayjs | null, Dayjs | null] | null
+  >(null);
   const queryClient = useQueryClient();
 
   // ── Fetch categories (shared by filters + modal) ──
@@ -479,7 +494,14 @@ export default function ProductDetails() {
     staleTime: 30_000,
   });
   const summary = (summaryRes as Record<string, unknown>)?.data as
-    | { totalProducts: number; totalActive: number; totalInactive: number; totalStorable: number; totalConsumable: number; totalService: number }
+    | {
+        totalProducts: number;
+        totalActive: number;
+        totalInactive: number;
+        totalStorable: number;
+        totalConsumable: number;
+        totalService: number;
+      }
     | undefined;
 
   // ── Fetch products ──
@@ -518,7 +540,9 @@ export default function ProductDetails() {
     mutationFn: (id: string) => productsService.remove(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.PRODUCTS] });
-      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.PRODUCTS_SUMMARY] });
+      queryClient.invalidateQueries({
+        queryKey: [QUERY_KEYS.PRODUCTS_SUMMARY],
+      });
       message.success(t("products.deleteSuccess", lang));
     },
     onError: (err: { message?: string }) => {
@@ -653,9 +677,7 @@ export default function ProductDetails() {
       key: "isActive",
       render: (active: boolean) => (
         <Tag color={active ? "green" : "red"}>
-          {active
-            ? t("products.isActive", lang)
-            : t("products.inactive", lang)}
+          {active ? t("products.isActive", lang) : t("products.inactive", lang)}
         </Tag>
       ),
       align: "center" as const,

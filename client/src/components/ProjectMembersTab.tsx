@@ -288,7 +288,9 @@ export function ProjectMembersTab({ projectId }: ProjectMembersTabProps) {
         {memberToRemove && (
           <div className="mt-3 p-3 rounded-lg bg-gray-50 border">
             <p className="text-sm font-medium">{memberToRemove.user?.name}</p>
-            <p className="text-xs text-gray-400">{memberToRemove.user?.email}</p>
+            <p className="text-xs text-gray-400">
+              {memberToRemove.user?.email}
+            </p>
           </div>
         )}
       </AnimatedModal>

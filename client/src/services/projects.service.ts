@@ -19,9 +19,10 @@ export const projectsService = {
     data: { role: string }
   ) =>
     apiClient
-      .put<
-        ApiResponse<ProjectMember>
-      >(`/projects/${projectId}/members/${userId}`, data)
+      .put<ApiResponse<ProjectMember>>(
+        `/projects/${projectId}/members/${userId}`,
+        data
+      )
       .then(r => r.data),
 
   removeMember: (projectId: string, userId: string) =>

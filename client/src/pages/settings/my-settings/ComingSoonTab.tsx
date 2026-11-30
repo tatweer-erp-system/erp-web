@@ -54,7 +54,10 @@ function Section({
           </Text>
           {badge}
           {description && (
-            <Text type="secondary" style={{ fontSize: 12, marginInlineStart: "auto" }}>
+            <Text
+              type="secondary"
+              style={{ fontSize: 12, marginInlineStart: "auto" }}
+            >
               {description}
             </Text>
           )}

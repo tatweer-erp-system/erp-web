@@ -46,16 +46,18 @@ export const purchaseOrdersService = {
 
   createReceipt: (id: string, dto?: Record<string, unknown>) =>
     apiClient
-      .post<
-        ApiResponse<PurchaseOrder>
-      >(`/purchase-orders/${id}/create-receipt`, dto || {})
+      .post<ApiResponse<PurchaseOrder>>(
+        `/purchase-orders/${id}/create-receipt`,
+        dto || {}
+      )
       .then(r => r.data.data),
 
   createBill: (id: string, dto?: Record<string, unknown>) =>
     apiClient
-      .post<
-        ApiResponse<PurchaseOrder>
-      >(`/purchase-orders/${id}/create-bill`, dto || {})
+      .post<ApiResponse<PurchaseOrder>>(
+        `/purchase-orders/${id}/create-bill`,
+        dto || {}
+      )
       .then(r => r.data.data),
 
   cancel: (id: string) =>

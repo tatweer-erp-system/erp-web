@@ -33,8 +33,8 @@ export function getChartOfAccounts() {
 /** Fetch the trial balance for a date range */
 export function getTrialBalance(from: string, to: string) {
   return apiClient
-    .get<
-      ApiResponse<TrialBalanceResult>
-    >("/accounting/reports/trial-balance", { params: { from, to } })
+    .get<ApiResponse<TrialBalanceResult>>("/accounting/reports/trial-balance", {
+      params: { from, to },
+    })
     .then(r => r.data);
 }

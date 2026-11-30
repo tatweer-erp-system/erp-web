@@ -89,9 +89,10 @@ export const notificationSettingsService = {
 
   update: (dto: Partial<NotificationSettings>) =>
     apiClient
-      .patch<
-        ApiResponse<NotificationSettings>
-      >("/notifications/preferences", dto)
+      .patch<ApiResponse<NotificationSettings>>(
+        "/notifications/preferences",
+        dto
+      )
       .then(r => r.data.data),
 };
 

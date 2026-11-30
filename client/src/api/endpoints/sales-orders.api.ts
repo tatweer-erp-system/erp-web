@@ -101,9 +101,10 @@ export function updateSalesOrderLine(
   data: UpdateSalesOrderLineInput
 ) {
   return apiClient
-    .put<
-      ApiResponse<SalesOrderLine>
-    >(`/sales/orders/${orderId}/lines/${lineId}`, data)
+    .put<ApiResponse<SalesOrderLine>>(
+      `/sales/orders/${orderId}/lines/${lineId}`,
+      data
+    )
     .then(r => r.data);
 }
 

@@ -128,9 +128,7 @@ export default function AppearanceTab() {
     () => {
       return (
         (getStorageItem(STORAGE_KEYS.DENSITY) as
-          | "compact"
-          | "default"
-          | "comfortable") ?? "default"
+          "compact" | "default" | "comfortable") ?? "default"
       );
     }
   );

@@ -82,7 +82,9 @@ export default function CustomerReceipts() {
   // ── Search with 400ms debounce ──────────────────────────────────────────
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  );
 
   useEffect(() => {
     debounceRef.current = setTimeout(() => {
@@ -410,11 +412,13 @@ export default function CustomerReceipts() {
                     <Statistic
                       value={s.value}
                       precision={s.isCurrency ? 2 : 0}
-                      styles={{ content: {
-                        fontSize: 24,
-                        lineHeight: 1,
-                        color: s.color ?? "inherit",
-                      } }}
+                      styles={{
+                        content: {
+                          fontSize: 24,
+                          lineHeight: 1,
+                          color: s.color ?? "inherit",
+                        },
+                      }}
                     />
                     {s.suffix && (
                       <Text type="secondary" style={{ fontSize: 12 }}>

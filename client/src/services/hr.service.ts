@@ -121,9 +121,9 @@ export const leavesService = {
 
   getByEmployee: (employeeId: string, params?: Partial<TableParams>) =>
     apiClient
-      .get<
-        PaginatedResponse<LeaveRequest>
-      >(`/leaves/employee/${employeeId}`, { params })
+      .get<PaginatedResponse<LeaveRequest>>(`/leaves/employee/${employeeId}`, {
+        params,
+      })
       .then(r => r.data),
 
   getBalance: (employeeId: string) =>
@@ -202,9 +202,11 @@ export const attendanceService = {
     const formData = new FormData();
     formData.append("file", file);
     return apiClient
-      .post<
-        ApiResponse<{ imported: number; errors: number }>
-      >("/hr/attendance/import", formData, { headers: { "Content-Type": "multipart/form-data" } })
+      .post<ApiResponse<{ imported: number; errors: number }>>(
+        "/hr/attendance/import",
+        formData,
+        { headers: { "Content-Type": "multipart/form-data" } }
+      )
       .then(r => r.data.data);
   },
 };
@@ -390,9 +392,10 @@ export const salaryStructuresService = {
 
   addRule: (structureId: string, dto: CreateSalaryRuleDto) =>
     apiClient
-      .post<
-        ApiResponse<SalaryRule>
-      >(`/salary-structures/${structureId}/rules`, dto)
+      .post<ApiResponse<SalaryRule>>(
+        `/salary-structures/${structureId}/rules`,
+        dto
+      )
       .then(r => r.data.data),
 
   updateRule: (
@@ -401,16 +404,17 @@ export const salaryStructuresService = {
     dto: Partial<CreateSalaryRuleDto> & { version: number }
   ) =>
     apiClient
-      .put<
-        ApiResponse<SalaryRule>
-      >(`/salary-structures/${structureId}/rules/${ruleId}`, dto)
+      .put<ApiResponse<SalaryRule>>(
+        `/salary-structures/${structureId}/rules/${ruleId}`,
+        dto
+      )
       .then(r => r.data.data),
 
   deleteRule: (structureId: string, ruleId: string) =>
     apiClient
-      .delete<
-        ApiResponse<void>
-      >(`/salary-structures/${structureId}/rules/${ruleId}`)
+      .delete<ApiResponse<void>>(
+        `/salary-structures/${structureId}/rules/${ruleId}`
+      )
       .then(r => r.data),
 };
 

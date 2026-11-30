@@ -381,11 +381,13 @@ export default function StockAdjustments() {
                     <Statistic
                       value={s.value}
                       precision={0}
-                      styles={{ content: {
-                        fontSize: 24,
-                        lineHeight: 1,
-                        color: s.color ?? "inherit",
-                      } }}
+                      styles={{
+                        content: {
+                          fontSize: 24,
+                          lineHeight: 1,
+                          color: s.color ?? "inherit",
+                        },
+                      }}
                     />
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       {s.suffix}
@@ -481,7 +483,14 @@ export default function StockAdjustments() {
         width={isMobile ? "100%" : 520}
         height={isMobile ? "90%" : undefined}
         title={
-          <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#fff" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              color: "#fff",
+            }}
+          >
             <PlusOutlined />
             <span style={{ fontWeight: 600 }}>
               {t("inventory.adjustments.new", lang)}

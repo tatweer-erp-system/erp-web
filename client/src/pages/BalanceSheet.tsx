@@ -347,11 +347,13 @@ export default function BalanceSheet() {
                       <Statistic
                         value={Number(s.value)}
                         precision={2}
-                        styles={{ content: {
-                          fontSize: 24,
-                          lineHeight: 1,
-                          color: s.color,
-                        } }}
+                        styles={{
+                          content: {
+                            fontSize: 24,
+                            lineHeight: 1,
+                            color: s.color,
+                          },
+                        }}
                       />
                       {"badge" in s && s.badge && (
                         <Tag
